@@ -1,0 +1,95 @@
+:root {
+  color-scheme: light;
+  --canvas: #f9f9fd;
+  --ambient: #f0edff;
+  --surface: #fff;
+  --surface-hover: #f0eff8;
+  --field: #fff;
+  --border: #d9d9e6;
+  --rule: #e0dfed;
+  --ink: #1b1a30;
+  --subtle: #56566f;
+  --accent: #4e37ba;
+  --indicator: #6251ba;
+  --primary: #4934aa;
+  --primary-hover: #3c2995;
+  --primary-ink: #fff;
+  --danger: #9d234a;
+  --danger-bg: #fff0f4;
+  --success: #11614d;
+  --success-bg: #ebf8f4;
+  --overlay-shadow: rgb(32 24 73 / .11);
+  --focus-ring: rgb(98 81 186 / .12);
+  --radius-control: .62rem;
+  --motion-quick: 155ms;
+  --motion-menu: 225ms;
+  --motion-ease: cubic-bezier(.2, .78, .23, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #101019;
+  --ambient: #1a1731;
+  --surface: #1b1b29;
+  --surface-hover: #232337;
+  --field: #171722;
+  --border: #424159;
+  --rule: #38374b;
+  --ink: #f4f3fc;
+  --subtle: #aeaac3;
+  --accent: #c2b4ff;
+  --indicator: #a993ff;
+  --primary: #b9a7fb;
+  --primary-hover: #cbbcff;
+  --primary-ink: #21163a;
+  --danger: #ffacc3;
+  --danger-bg: #301926;
+  --success: #8adac2;
+  --success-bg: #162c29;
+  --overlay-shadow: rgb(4 2 17 / .35);
+  --focus-ring: rgb(169 147 255 / .13);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  min-inline-size: 0;
+  margin: 0;
+  background: var(--canvas) radial-gradient(ellipse 42rem 27rem at 50% -12%, var(--ambient), transparent 95%) no-repeat;
+  color: var(--ink);
+  font: 400 1rem/1.55 'Inter Variable', system-ui, sans-serif;
+}
+
+:root[lang='fa'] body { font-family: 'Vazirmatn Variable', system-ui, sans-serif; }
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+
+:where(button, input, a):focus-visible {
+  outline: 2px solid var(--indicator);
+  outline-offset: 3px;
+}
+
+:root.theme-changing::view-transition-old(root), :root.theme-changing::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+:root.theme-changing::view-transition-old(root) { animation: none; }
+
+:root.theme-changing::view-transition-new(root) {
+  animation: theme-reveal 480ms var(--motion-ease) both;
+}
+
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--theme-origin-x) var(--theme-origin-y)); }
+  to { clip-path: circle(145vmax at var(--theme-origin-x) var(--theme-origin-y)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-quick: 0s; --motion-menu: 0s; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

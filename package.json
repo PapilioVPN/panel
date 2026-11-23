@@ -1,0 +1,41 @@
+{
+  "name": "papiliovpn-panel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "packageManager": "pnpm@10.32.1",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "contract:generate": "openapi-typescript contracts/core-account.openapi.json --immutable -o src/features/core/account/core-account.d.ts && openapi-typescript contracts/core-operators.openapi.json --immutable -o src/features/core/operators/core-operators.d.ts",
+    "dev:preview": "vite --open /preview.html"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource-variable/vazirmatn": "5.3.0",
+    "@phosphor-icons/vue": "2.2.1",
+    "vue": "3.5.46",
+    "vue-i18n": "11.4.23",
+    "reka-ui": "2.11.0",
+    "vue-router": "4.6.5",
+    "d3-geo": "3.1.2",
+    "echarts": "6.1.0",
+    "@tanstack/vue-query": "5.108.3",
+    "@tanstack/vue-table": "8.21.3",
+    "lossless-json": "4.3.4"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "@vitejs/plugin-vue": "6.0.11",
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3",
+    "vite": "8.3.8",
+    "vue-tsc": "3.3.14",
+    "@types/d3-geo": "3.1.1",
+    "@types/geojson": "7946.0.16"
+  }
+}

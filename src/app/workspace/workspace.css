@@ -1,0 +1,146 @@
+:root {
+  --workspace-topbar: 4rem;
+  --workspace-width: 14rem;
+  --workspace-canvas: #f7f8fc;
+  --workspace-sidebar: #fcfcff;
+  --workspace-card: #fff;
+  --workspace-rule: #e2e3ee;
+  --workspace-selected: #efebff;
+  --workspace-selected-border: #e2d9ff;
+  --workspace-up: #08785c;
+  --workspace-map: #f5f5fc;
+  --workspace-land: #e3e3f5;
+  --workspace-land-edge: #c5c7e0;
+  --workspace-map-dots: #d8d8ee;
+  --workspace-mapping: #6440d8;
+  --workspace-degraded: #975a20;
+  --workspace-chart-download: #7651dd;
+  --workspace-chart-upload: #157aab;
+  --workspace-shadow: rgb(46 37 90 / .035);
+}
+:root[data-theme='dark'] {
+  --workspace-canvas: #11111b;
+  --workspace-sidebar: #151522;
+  --workspace-card: #191926;
+  --workspace-rule: #2c2c41;
+  --workspace-selected: #242042;
+  --workspace-selected-border: #34295b;
+  --workspace-up: #83dfc3;
+  --workspace-map: #141426;
+  --workspace-land: #292945;
+  --workspace-land-edge: #363657;
+  --workspace-map-dots: #21213a;
+  --workspace-mapping: #b7a4ff;
+  --workspace-degraded: #edb573;
+  --workspace-chart-download: #bba4ff;
+  --workspace-chart-upload: #6dcaea;
+  --workspace-shadow: rgb(0 0 0 / .1);
+}
+
+.workspace-frame {
+  display: grid;
+  grid-template-columns: var(--workspace-width) minmax(0, 1fr);
+  min-block-size: 100svh;
+  background: var(--workspace-canvas);
+}
+
+.workspace-sidebar {
+  position: sticky;
+  inset-block-start: 0;
+  align-self: start;
+  block-size: 100svh;
+  border-inline-end: 1px solid var(--workspace-rule);
+  background: var(--workspace-sidebar);
+}
+
+.workspace-body { min-inline-size: 0; }
+
+.workspace-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: var(--workspace-topbar);
+  padding-inline: clamp(.85rem, 2.75vw, 2.55rem);
+  border-block-end: 1px solid var(--workspace-rule);
+  background: var(--workspace-sidebar);
+}
+
+.workspace-preferences { margin-inline-start: auto; }
+
+.workspace-main {
+  max-inline-size: 94rem;
+  margin-inline: auto;
+  padding: clamp(1.1rem, 2.65vw, 2.35rem) clamp(.9rem, 2.75vw, 2.55rem) 2.2rem;
+  outline: none;
+}
+
+.workspace-icon-button {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: .65rem;
+  color: var(--subtle);
+  background: transparent;
+  transition: border-color var(--motion-quick), color var(--motion-quick), background var(--motion-quick);
+}
+.workspace-icon-button:hover { border-color: var(--workspace-rule); color: var(--ink); background: var(--surface-hover); }
+.workspace-icon-button:disabled { opacity: .6; }
+
+.mobile-navigation { display: none; align-items: center; gap: .6rem; }
+.workspace-alert { margin-block: 0 1rem; padding: .65rem .85rem; color: var(--danger); background: var(--danger-bg); border-radius: var(--radius-control); }
+
+.workspace-sr, .workspace-skip:not(:focus) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.workspace-skip:focus {
+  position: fixed;
+  z-index: 30;
+  inset-block-start: .7rem;
+  inset-inline-start: .7rem;
+  padding: .6rem .85rem;
+  border-radius: .5rem;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.workspace-drawer-overlay {
+  position: fixed;
+  z-index: 11;
+  inset: 0;
+  background: rgb(12 9 25 / .54);
+  animation: workspace-fade var(--motion-menu) both;
+}
+
+.workspace-drawer {
+  --drawer-offset: -100%;
+  position: fixed;
+  z-index: 12;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: min(19rem, 86vw);
+  border-inline-end: 1px solid var(--workspace-rule);
+  background: var(--workspace-sidebar);
+  box-shadow: 0 0 2rem var(--overlay-shadow);
+  animation: workspace-drawer-in var(--motion-menu) var(--motion-ease) both;
+}
+.workspace-drawer:dir(rtl) { --drawer-offset: 100%; }
+.workspace-drawer[data-state='closed'] { animation-name: workspace-drawer-out; }
+.workspace-drawer-overlay[data-state='closed'] { animation-name: workspace-fade-out; }
+@keyframes workspace-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes workspace-fade-out { to { opacity: 0; } }
+@keyframes workspace-drawer-out { to { translate: var(--drawer-offset) 0; } }
+@keyframes workspace-drawer-in { from { translate: var(--drawer-offset) 0; } to { translate: 0 0; } }
+
+@media (max-width: 900px) {
+  .workspace-frame { grid-template-columns: minmax(0, 1fr); }
+  .workspace-sidebar { display: none; }
+  .mobile-navigation { display: flex; }
+}

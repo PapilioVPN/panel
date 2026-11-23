@@ -1,0 +1,252 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "description": "The central management API for PapilioVPN",
+    "title": "PapilioVPN Core API",
+    "version": "0.0.0"
+  },
+  "paths": {
+    "/admin/auth/tokens": {
+      "post": {
+        "description": "Issue administrator credentials after password authentication.\n\nArgs:\n    data: Mobile and private raw password validated by native input types.\n    request: Native request carrying an optional client label.\n    command: Request-scoped account eligibility and credential issuer.\n\nReturns:\n    Access/refresh credentials and actual UTC-aware expirations.\n\nRaises:\n    UnAuthorizedException: Credentials or account/role eligibility failed.\n    Exception: Backend, hashing or signing failure propagates.",
+        "operationId": "post_tokens_admin_auth_tokens_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordLogin"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_TokenPairOutput_NoneType_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Tokens"
+      }
+    },
+    "/admin/auth/refresh-tokens": {
+      "delete": {
+        "description": "Close the session of the supplied unused refresh credential.\n\nArgs:\n    data: Required refresh credential; no Bearer/sudo header is needed.\n    command: Request-local revocation owner using the native SQL UoW.\n\nReturns:\n    Success after commit, including repeated revocation. Root null fields\n    are omitted by the native response envelope.\n\nRaises:\n    UnAuthorizedException: The refresh credential fails verification.\n    Exception: Persistence/commit failures propagate without success.",
+        "operationId": "delete_refresh_tokens_admin_auth_refresh_tokens_delete",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenRefresh"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_NoneType_NoneType_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Refresh Tokens"
+      },
+      "post": {
+        "description": "Exchange one refresh for a new pair after current account checks.\n\nArgs:\n    data: Required refresh credential; access/sudo headers are not needed.\n    command: Injected rotation owner using the request's native SQL UoW.\n\nReturns:\n    Access/refresh pair only after the owning transaction commits.\n\nRaises:\n    UnAuthorizedException: Credential was rejected or already consumed.\n    Exception: Policy/SQL/signing errors propagate; no pair is returned.",
+        "operationId": "post_refresh_tokens_admin_auth_refresh_tokens_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenRefresh"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_TokenPairOutput_NoneType_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Refresh Tokens"
+      }
+    },
+    "/admin/account/me": {
+      "get": {
+        "description": "Read the authenticated account with its current permissions.\n\nArgs:\n    identity: Verified bearer identity supplied by authentication.\n    service: Request-scoped current-profile reader.\n\nReturns:\n    Profile output without credentials, preserving payload scope masks.\n\nRaises:\n    UnAuthorizedException: Authentication or account/role checks fail.",
+        "operationId": "get_me_admin_account_me_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/APIResponse_UserProfileOutput_NoneType_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Me"
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "PasswordLogin": {
+        "description": "Credentials only; audience and claims belong to the account owner.",
+        "properties": {
+          "mobile": {
+            "pattern": "^09\\d{9}$",
+            "title": "Mobile",
+            "type": "string"
+          },
+          "password": {
+            "maxLength": 72,
+            "minLength": 8,
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "mobile",
+          "password"
+        ],
+        "title": "PasswordLogin",
+        "type": "object"
+      },
+      "APIResponse_TokenPairOutput_NoneType_": {},
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "TokenRefresh": {
+        "description": "Carry the credential; the token owner verifies JWT authenticity.",
+        "properties": {
+          "refresh_token": {
+            "minLength": 1,
+            "title": "Refresh Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "refresh_token"
+        ],
+        "title": "TokenRefresh",
+        "type": "object"
+      },
+      "APIResponse_NoneType_NoneType_": {},
+      "APIResponse_UserProfileOutput_NoneType_": {}
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  }
+}
