@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, reactive, ref } from 'vue'
+import { nextTick, onMounted, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { PhEye, PhEyeSlash, PhWarningCircle } from '@phosphor-icons/vue'
-import { validMobile } from './login'
-import { asciiDigits, localizeDigits } from '../../../shared/locale/digits'
+import { validUsername } from './login'
 import type { SignIn } from './login'
 import type { LoginMessage } from './locales'
 import butterflyDark from './art/butterfly-dark.webp'
@@ -11,46 +10,30 @@ import butterflyLight from './art/butterfly-light.webp'
 
 const props = defineProps<{ theme: 'dark' | 'light'; signIn?: SignIn }>()
 const emit = defineEmits<{ authenticated: [] }>()
-const { locale, t } = useI18n()
-const input = reactive({ mobile: '', password: '' })
-const fieldErrors = reactive<{ mobile?: LoginMessage; password?: LoginMessage }>({})
+const { t } = useI18n()
+const input = reactive({ username: '', password: '' })
+const fieldErrors = reactive<{ username?: LoginMessage; password?: LoginMessage }>({})
 const error = ref<LoginMessage>()
 const busy = ref(false)
 const visiblePassword = ref(false)
-const mobileField = ref<HTMLInputElement>()
+const usernameField = ref<HTMLInputElement>()
 const passwordField = ref<HTMLInputElement>()
-const mobileText = computed(() => localizeDigits(input.mobile, locale.value))
 
 onMounted(() => {
   const alternateArtwork = new Image()
   alternateArtwork.src = props.theme === 'dark' ? butterflyLight : butterflyDark
 })
 
-function updateMobile(event: Event) {
-  if (event instanceof InputEvent && event.isComposing) return
-  const target = event.currentTarget
-  if (!(target instanceof HTMLInputElement)) return
-  input.mobile = asciiDigits(target.value)
-  fieldErrors.mobile = undefined
-  error.value = undefined
-
-  if (target.value === mobileText.value) return
-  const start = target.selectionStart
-  const end = target.selectionEnd
-  target.value = mobileText.value
-  if (start !== null && end !== null) target.setSelectionRange(start, end)
-}
-
 async function submit() {
   if (busy.value) return
   error.value = undefined
-  const mobile = input.mobile.trim()
-  fieldErrors.mobile = mobile ? (validMobile(mobile) ? undefined : 'invalidMobile') : 'mobileRequired'
+  const username = input.username.trim()
+  fieldErrors.username = username ? (validUsername(username) ? undefined : 'invalidUsername') : 'usernameRequired'
   fieldErrors.password = input.password ? undefined : 'passwordRequired'
 
-  if (fieldErrors.mobile || fieldErrors.password) {
+  if (fieldErrors.username || fieldErrors.password) {
     await nextTick()
-    if (fieldErrors.mobile) mobileField.value?.focus()
+    if (fieldErrors.username) usernameField.value?.focus()
     else passwordField.value?.focus()
     return
   }
@@ -62,7 +45,7 @@ async function submit() {
 
   busy.value = true
   try {
-    const result = await props.signIn({ mobile, password: input.password })
+    const result = await props.signIn({ username, password: input.password })
     if (result.status === 'rejected') {
       error.value = 'invalidCredentials'
       return
@@ -98,26 +81,26 @@ async function submit() {
 
       <form class="sign-in-form" novalidate :aria-busy="busy" @submit.prevent="submit">
         <div class="field">
-          <label for="login-mobile">{{ t('account.mobile') }}</label>
-          <div class="input-surface" :data-invalid="!!fieldErrors.mobile">
+          <label for="login-username">{{ t('account.username') }}</label>
+          <div class="input-surface" :data-invalid="!!fieldErrors.username">
             <input
-              id="login-mobile"
-              ref="mobileField"
-              :value="mobileText"
+              id="login-username"
+              ref="usernameField"
+              v-model="input.username"
               dir="ltr"
-              type="tel"
+              type="text"
               autocomplete="username"
-              inputmode="tel"
-              :placeholder="t('account.mobileHint')"
-              :aria-invalid="!!fieldErrors.mobile"
-              :aria-describedby="fieldErrors.mobile ? 'login-mobile-error' : undefined"
+              autocapitalize="none"
+              :spellcheck="false"
+              :placeholder="t('account.usernameHint')"
+              :aria-invalid="!!fieldErrors.username"
+              :aria-describedby="fieldErrors.username ? 'login-username-error' : undefined"
               required
-              @input="updateMobile"
-              @compositionend="updateMobile"
+              @input="fieldErrors.username = undefined; error = undefined"
             >
           </div>
           <Transition name="feedback">
-            <p v-if="fieldErrors.mobile" id="login-mobile-error" class="field-error">{{ t('account.' + fieldErrors.mobile) }}</p>
+            <p v-if="fieldErrors.username" id="login-username-error" class="field-error">{{ t('account.' + fieldErrors.username) }}</p>
           </Transition>
         </div>
 

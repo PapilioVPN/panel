@@ -85,6 +85,11 @@ export function mountPanel(
       if (operators) return { name: 'operators' }
     }
   })
+  watch(session.operator, operator => {
+    if (!operator && router.currentRoute.value.meta.requiresSession) {
+      void router.replace({ name: 'login' })
+    }
+  })
   const app = createApp(App).use(i18n).use(router).use(VueQueryPlugin, { queryClient })
   void router.isReady().then(() => app.mount('#app'))
 }

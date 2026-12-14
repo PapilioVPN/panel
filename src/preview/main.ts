@@ -6,7 +6,7 @@ import type { LoginInput } from '../features/core/account/login'
 import { previewOperators } from './operators'
 import { createPreviewNetwork, overview } from './overview'
 
-const sample: LoginInput = { mobile: '09120000000', password: 'preview-account' }
+const sample: LoginInput = { username: 'preview-operator', password: 'preview-account' }
 const operatorRecord: PanelOperator = { displayName: 'آرمان رضایی', initials: 'آر' }
 const sessionKey = 'papilio.preview.operator'
 const previous = sessionStorage.getItem(sessionKey)
@@ -19,7 +19,7 @@ const session: PanelSession = {
   operator,
   async signIn(input) {
     await new Promise(resolve => setTimeout(resolve, 360))
-    if (input.mobile !== sample.mobile || input.password !== sample.password) return { status: 'rejected', code: 'invalid_credentials' }
+    if (input.username !== sample.username || input.password !== sample.password) return { status: 'rejected', code: 'invalid_credentials' }
     sessionStorage.setItem(sessionKey, 'active')
     operator.value = operatorRecord
     return { status: 'accepted' }

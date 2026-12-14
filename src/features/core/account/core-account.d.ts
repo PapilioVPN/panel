@@ -15,19 +15,7 @@ export interface paths {
         readonly put?: never;
         /**
          * Post Tokens
-         * @description Issue administrator credentials after password authentication.
-         *
-         *     Args:
-         *         data: Mobile and private raw password validated by native input types.
-         *         request: Native request carrying an optional client label.
-         *         command: Request-scoped account eligibility and credential issuer.
-         *
-         *     Returns:
-         *         Access/refresh credentials and actual UTC-aware expirations.
-         *
-         *     Raises:
-         *         UnAuthorizedException: Credentials or account/role eligibility failed.
-         *         Exception: Backend, hashing or signing failure propagates.
+         * @description Issue administrator credentials after verifying the username and password.
          */
         readonly post: operations["post_tokens_admin_auth_tokens_post"];
         readonly delete?: never;
@@ -122,12 +110,15 @@ export interface components {
          * @description Credentials only; audience and claims belong to the account owner.
          */
         readonly PasswordLogin: {
-            /** Mobile */
-            readonly mobile: string;
             /** Password */
             readonly password: string;
+            /** Username */
+            readonly username: string;
         };
-        readonly APIResponse_TokenPairOutput_NoneType_: unknown;
+        readonly APIResponse_TokenPairOutput_NoneType_: {
+            readonly success: boolean;
+            readonly data: components["schemas"]["TokenPair"];
+        };
         /** HTTPValidationError */
         readonly HTTPValidationError: {
             /** Detail */
@@ -154,8 +145,35 @@ export interface components {
             /** Refresh Token */
             readonly refresh_token: string;
         };
-        readonly APIResponse_NoneType_NoneType_: unknown;
-        readonly APIResponse_UserProfileOutput_NoneType_: unknown;
+        readonly APIResponse_NoneType_NoneType_: {
+            readonly success: boolean;
+        };
+        readonly APIResponse_UserProfileOutput_NoneType_: {
+            readonly success: boolean;
+            readonly data: components["schemas"]["OperatorProfile"];
+        };
+        readonly TokenPair: {
+            readonly access_token: string;
+            readonly refresh_token: string;
+            /** Format: date-time */
+            readonly access_expires_at: string;
+            /** Format: date-time */
+            readonly refresh_expires_at: string;
+        };
+        readonly OperatorProfile: {
+            /** Format: int64 */
+            readonly id: number;
+            readonly username: string;
+            readonly first_name: string;
+            readonly last_name: string;
+            readonly email: string | null;
+            /** Format: int64 */
+            readonly role_id: number;
+            readonly is_super_admin: boolean;
+            readonly scopes: {
+                readonly [key: string]: number;
+            };
+        };
     };
     responses: never;
     parameters: never;

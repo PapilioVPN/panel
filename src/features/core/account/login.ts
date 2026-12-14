@@ -4,6 +4,6 @@ export type LoginInput = components['schemas']['PasswordLogin']
 export type LoginResult = { status: 'accepted' } | { status: 'rejected'; code: 'invalid_credentials' }
 export type SignIn = (input: LoginInput) => Promise<LoginResult>
 
-export function validMobile(value: string) {
-  return /^09[0-9]{9}$/.test(value)
+export function validUsername(value: string) {
+  return /^[a-zA-Z0-9][a-zA-Z0-9._-]{2,63}$/.test(value)
 }
