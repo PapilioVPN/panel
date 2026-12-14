@@ -119,7 +119,16 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        readonly APIResponse_UserOutput_PagerMeta_: unknown;
+        readonly APIResponse_UserOutput_PagerMeta_: {
+            readonly success: boolean;
+            readonly data: readonly components["schemas"]["UserOutput"][];
+            readonly meta: {
+                readonly total_items: number;
+                readonly total_pages: number;
+                readonly has_prev: boolean;
+                readonly has_next: boolean;
+            };
+        };
         /** HTTPValidationError */
         readonly HTTPValidationError: {
             /** Detail */
@@ -138,9 +147,28 @@ export interface components {
             /** Error Type */
             readonly type: string;
         };
-        readonly APIResponse_UserOutput_NoneType_: unknown;
+        readonly APIResponse_UserOutput_NoneType_: {
+            readonly success: boolean;
+            readonly data: components["schemas"]["UserOutput"];
+        };
         readonly APIResponse_RoleDetailsOutput_PagerMeta_: unknown;
         readonly APIResponse_RoleDetailsOutput_NoneType_: unknown;
+        readonly UserOutput: {
+            /** Format: int64 */
+            readonly id: number;
+            readonly first_name: string;
+            readonly last_name: string;
+            readonly username: string;
+            readonly email: string | null;
+            /** Format: int64 */
+            readonly role_id: number;
+            readonly is_active: boolean;
+            readonly is_super_admin: boolean;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
     };
     responses: never;
     parameters: never;

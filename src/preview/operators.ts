@@ -25,7 +25,7 @@ const operators = Array.from({ length: 47 }, (_, index) => {
     id: number === 47 ? 9223372036854775807n : number,
     first_name: first,
     last_name: name[1],
-    mobile: `09120001${String(number).padStart(3, '0')}`,
+    username: `operator-${String(number).padStart(3, '0')}`,
     email: index % 4 === 0 ? null : `operator.${number}@papilio.example`,
     role_id: index % 4 + 1,
     is_active: index % 6 !== 4,
@@ -84,7 +84,7 @@ export const previewOperators = createOperatorsApi(async (path, signal) => {
     const role = params.get('role_id')
     const active = params.get('is_active')
     return paginate(operators.filter(row =>
-      (!q || `${row.first_name} ${row.last_name}`.toLocaleLowerCase().includes(q) || row.mobile.includes(q)) &&
+      (!q || `${row.first_name} ${row.last_name}`.toLocaleLowerCase().includes(q) || row.username.includes(q)) &&
       (role === null || String(row.role_id) === role) &&
       (active === null || String(row.is_active) === active),
     ), params)

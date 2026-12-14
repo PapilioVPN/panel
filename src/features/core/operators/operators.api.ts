@@ -61,7 +61,7 @@ function operatorRecord(value: unknown): OperatorRecord {
   const row = object(value)
   return {
     id: id(row.id), firstName: text(row.first_name), lastName: text(row.last_name),
-    mobile: text(row.mobile), email: row.email === null ? null : text(row.email),
+    username: text(row.username), email: row.email === null ? null : text(row.email),
     roleId: id(row.role_id), active: bool(row.is_active), superAdmin: bool(row.is_super_admin),
     createdAt: timestamp(row.created_at), updatedAt: timestamp(row.updated_at),
   }

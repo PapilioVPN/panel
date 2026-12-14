@@ -314,7 +314,48 @@
       }
     },
     "schemas": {
-      "APIResponse_UserOutput_PagerMeta_": {},
+      "APIResponse_UserOutput_PagerMeta_": {
+        "type": "object",
+        "required": [
+          "success",
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserOutput"
+            }
+          },
+          "meta": {
+            "type": "object",
+            "required": [
+              "total_items",
+              "total_pages",
+              "has_prev",
+              "has_next"
+            ],
+            "properties": {
+              "total_items": {
+                "type": "integer"
+              },
+              "total_pages": {
+                "type": "integer"
+              },
+              "has_prev": {
+                "type": "boolean"
+              },
+              "has_next": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -368,9 +409,77 @@
         "title": "ValidationError",
         "type": "object"
       },
-      "APIResponse_UserOutput_NoneType_": {},
+      "APIResponse_UserOutput_NoneType_": {
+        "type": "object",
+        "required": [
+          "success",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "data": {
+            "$ref": "#/components/schemas/UserOutput"
+          }
+        }
+      },
       "APIResponse_RoleDetailsOutput_PagerMeta_": {},
-      "APIResponse_RoleDetailsOutput_NoneType_": {}
+      "APIResponse_RoleDetailsOutput_NoneType_": {},
+      "UserOutput": {
+        "type": "object",
+        "required": [
+          "id",
+          "first_name",
+          "last_name",
+          "username",
+          "email",
+          "role_id",
+          "is_active",
+          "is_super_admin",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "first_name": {
+            "type": "string"
+          },
+          "last_name": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "role_id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "is_super_admin": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
     }
   }
 }

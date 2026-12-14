@@ -142,7 +142,7 @@ function clearFilters() {
                           <PhShieldCheck :size="15" aria-hidden="true" /><span class="workspace-sr">{{ t('operators.superAdmin') }}</span>
                         </span>
                       </span>
-                      <bdi dir="ltr" class="operator-mobile">{{ localizeDigits(row.original.mobile, locale) }}</bdi>
+                      <bdi dir="ltr" class="operator-username">{{ row.original.username }}</bdi>
                     </span>
                   </RouterLink>
                 </th>

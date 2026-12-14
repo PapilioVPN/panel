@@ -9,7 +9,6 @@ import OperatorStatus from './OperatorStatus.vue'
 import { isRecordId, operatorKeys } from './operators'
 import type { OperatorsSource } from './operators'
 import { operatorFeedback } from './operatorFeedback'
-import { localizeDigits } from '../../../shared/locale/digits'
 
 const props = defineProps<{ source: OperatorsSource; id: string }>()
 const route = useRoute()
@@ -62,7 +61,7 @@ const fullName = computed(() => account.value ? `${account.value.firstName} ${ac
           </div>
         </div>
         <dl class="operator-fields">
-          <div><dt>{{ t('operators.mobile') }}</dt><dd><bdi dir="ltr">{{ localizeDigits(account.mobile, locale) }}</bdi></dd></div>
+          <div><dt>{{ t('operators.username') }}</dt><dd><bdi dir="ltr">{{ account.username }}</bdi></dd></div>
           <div><dt>{{ t('operators.email') }}</dt><dd><bdi v-if="account.email" dir="ltr">{{ account.email }}</bdi><span v-else class="operator-muted">{{ t('operators.noEmail') }}</span></dd></div>
           <div>
             <dt>{{ t('operators.role') }}</dt>

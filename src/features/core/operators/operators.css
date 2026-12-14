@@ -182,7 +182,7 @@
   font-weight: 650;
 }
 .operator-admin-icon { display: flex; align-items: center; color: var(--accent); }
-.operator-mobile { justify-self: start; color: var(--subtle); font-size: .78rem; font-weight: 475; font-variant-numeric: tabular-nums; }
+.operator-username { justify-self: start; color: var(--subtle); font-size: .78rem; font-weight: 475; font-variant-numeric: tabular-nums; }
 .operator-muted { color: var(--subtle); }
 
 .operator-status {

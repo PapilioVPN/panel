@@ -13,7 +13,7 @@ export interface OperatorRecord {
   id: string
   firstName: string
   lastName: string
-  mobile: string
+  username: string
   email: string | null
   roleId: string
   active: boolean
